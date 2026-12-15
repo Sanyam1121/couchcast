@@ -1,5 +1,5 @@
 // Couchcast service worker: lets the app install and open fast. Room traffic is never cached.
-const CACHE='couchcast-v9';
+const CACHE='couchcast-v10';
 // libraries pinned to an exact version never change, so they live in their own cache that survives app updates
 const LIBS='couchcast-libs-v1';
 const CORE=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
