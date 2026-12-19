@@ -391,3 +391,9 @@ body.land #room{display:block}
 body.land .stage{position:fixed;inset:0;border-radius:0;aspect-ratio:auto;z-index:50;box-shadow:none}
 body.land .tvchat{display:flex;top:auto;bottom:70px}
 body.land #chatBtn{display:block}
+
+/* shortcut list */
+kbd{display:inline-block;min-width:1.6em;padding:2px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;font:600 13px/1.4 inherit;text-align:center}
+.keys{border-collapse:collapse;margin:0 auto;text-align:left}
+.keys td{padding:5px 10px}
+.keys td:first-child{white-space:nowrap;text-align:right}

@@ -47,6 +47,8 @@ Watch movies together with friends. One person hosts and plays a movie file from
 - **Picture just for you** — brightness, contrast and colour sliders, and **Fill the screen** (button, Settings, or **Z**) to crop black bars. Turning a phone sideways makes the movie fill the screen.
 - **Resume links** — YouTube and video links now offer "Continue from…" like movie files.
 - **Alerts** — optional desktop alerts when friends join or message while you're in another tab.
+- **Sleep timer** — in Settings, pause the movie for everyone after 15 minutes up to 1.5 hours, with a 1-minute warning.
+- **Shortcut list** — press **?** in the room (or Settings → Show shortcuts) to see every keyboard shortcut.
 - **Low battery warning** — if the host (or a friend passing the movie on) drops to 15% or 7% and isn't charging, the room is told.
 
 ## If a friend can't connect (stuck at "Connecting…")

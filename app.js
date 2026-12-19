@@ -2740,6 +2740,55 @@ window.addEventListener('pagehide',()=>{
   try{peer&&peer.destroy()}catch(e){}
 });
 
+/* ---------- sleep timer and shortcut help ---------- */
+Object.assign(I18N,{
+'Sleep timer':['स्लीप टाइमर','ਸਲੀਪ ਟਾਈਮਰ'],
+'Pauses the movie after a while, for everyone. Works when you can control playback.':['कुछ देर बाद सबके लिए मूवी रोक देता है। तभी चलता है जब आप प्लेबैक कंट्रोल कर सकते हों।','ਕੁਝ ਦੇਰ ਬਾਅਦ ਸਾਰਿਆਂ ਲਈ ਮੂਵੀ ਰੋਕ ਦਿੰਦਾ ਹੈ। ਤਾਂ ਹੀ ਚੱਲਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਪਲੇਬੈਕ ਕੰਟਰੋਲ ਕਰ ਸਕਦੇ ਹੋ।'],
+'15 min':['15 मिनट','15 ਮਿੰਟ'],'30 min':['30 मिनट','30 ਮਿੰਟ'],'45 min':['45 मिनट','45 ਮਿੰਟ'],'1 hour':['1 घंटा','1 ਘੰਟਾ'],'1.5 hours':['1.5 घंटे','1.5 ਘੰਟੇ'],'Off':['बंद','ਬੰਦ'],
+'Keyboard shortcuts':['कीबोर्ड शॉर्टकट','ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ'],'Show shortcuts':['शॉर्टकट दिखाएँ','ਸ਼ਾਰਟਕੱਟ ਦਿਖਾਓ'],
+'Press':['दबाएँ','ਦਬਾਓ'],'in the room to see these any time.':['कमरे में कभी भी ये देखने के लिए।','ਕਮਰੇ ਵਿੱਚ ਕਦੇ ਵੀ ਇਹ ਦੇਖਣ ਲਈ।'],
+'Play or pause':['चलाएँ या रोकें','ਚਲਾਓ ਜਾਂ ਰੋਕੋ'],'Back or forward 10 seconds':['10 सेकंड पीछे या आगे','10 ਸਕਿੰਟ ਪਿੱਛੇ ਜਾਂ ਅੱਗੇ'],'Fullscreen':['फ़ुलस्क्रीन','ਫੁੱਲਸਕ੍ਰੀਨ'],'Mute':['आवाज़ बंद','ਆਵਾਜ਼ ਬੰਦ'],'Subtitles on or off':['सबटाइटल चालू या बंद','ਸਬਟਾਈਟਲ ਚਾਲੂ ਜਾਂ ਬੰਦ'],'Talk, when hold-to-talk is on':['बोलें, जब होल्ड-टू-टॉक चालू हो','ਬੋਲੋ, ਜਦੋਂ ਹੋਲਡ-ਟੂ-ਟਾਕ ਚਾਲੂ ਹੋਵੇ'],'Laser pointer':['लेज़र पॉइंटर','ਲੇਜ਼ਰ ਪੁਆਇੰਟਰ'],'Fill the screen':['स्क्रीन भरें','ਸਕ੍ਰੀਨ ਭਰੋ'],'Chat, in fullscreen':['चैट, फ़ुलस्क्रीन में','ਚੈਟ, ਫੁੱਲਸਕ੍ਰੀਨ ਵਿੱਚ'],'This list':['यह सूची','ਇਹ ਸੂਚੀ'],'Close':['बंद करें','ਬੰਦ ਕਰੋ']
+});
+let sleepAt=0,sleepWarned=false;
+function sleepLine(){
+  const el=$('sleepLine');if(!el)return;
+  if(!sleepAt){el.textContent=tr('Off');return}
+  const m=Math.max(0,Math.ceil((sleepAt-Date.now())/60000));
+  el.textContent=lang==='hi'?m+' मिनट में रुकेगी':lang==='pa'?m+' ਮਿੰਟ ਵਿੱਚ ਰੁਕੇਗੀ':'Pausing in '+m+' min';
+}
+function isPlayingNow(){return localPlayer()?(M.ok()&&!M.paused()):!remote.p}
+$('sleepBtns').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sleep]');if(!b)return;
+  const m=+b.dataset.sleep;
+  if(m&&!canControl()){toast(tr('Only the host can pause or play.'));return}
+  sleepAt=m?Date.now()+m*60000:0;sleepWarned=false;sleepLine();
+  toast(m?(lang==='hi'?'स्लीप टाइमर: '+m+' मिनट':lang==='pa'?'ਸਲੀਪ ਟਾਈਮਰ: '+m+' ਮਿੰਟ':'Sleep timer set for '+m+' min'):tr('Sleep timer')+': '+tr('Off'));
+});
+setInterval(()=>{
+  if(!sleepAt)return;
+  const left=sleepAt-Date.now();
+  if(left<=60000&&!sleepWarned){sleepWarned=true;toast(lang==='hi'?'1 मिनट में मूवी रुकेगी':lang==='pa'?'1 ਮਿੰਟ ਵਿੱਚ ਮੂਵੀ ਰੁਕੇਗੀ':'Sleep timer: pausing in 1 minute')}
+  if(left<=0){
+    sleepAt=0;
+    if(inRoom()&&canControl()&&isPlayingNow()){togglePlay();addChat('',lang==='hi'?'स्लीप टाइमर ने मूवी रोक दी। शुभ रात्रि!':lang==='pa'?'ਸਲੀਪ ਟਾਈਮਰ ਨੇ ਮੂਵੀ ਰੋਕ ਦਿੱਤੀ। ਸ਼ੁਭ ਰਾਤ!':'The sleep timer paused the movie. Good night!',true)}
+  }
+  sleepLine();
+},5000);
+const KEYS=[['Space / K','Play or pause'],['← / →','Back or forward 10 seconds'],['F','Fullscreen'],['M','Mute'],['C','Subtitles on or off'],['T (hold)','Talk, when hold-to-talk is on'],['L','Laser pointer'],['Z','Fill the screen'],['Enter','Chat, in fullscreen'],['?','This list']];
+function showKeys(){
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  overlay('<h3 style="margin:0 0 10px">'+esc(tr('Keyboard shortcuts'))+'</h3><table class="keys">'+KEYS.map(([k,d])=>'<tr><td><kbd>'+esc(k)+'</kbd></td><td>'+esc(tr(d))+'</td></tr>').join('')+'</table><div class="row" style="justify-content:center;margin-top:12px"><button id="keysX">'+esc(tr('Close')||'Close')+'</button></div>');
+  $('keysX').onclick=()=>overlay('');$('keysX').focus();
+}
+$('keysBtn').onclick=showKeys;
+document.addEventListener('keydown',e=>{
+  if(e.key!=='?'||!inRoom())return;
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  e.preventDefault();
+  if($('keysX'))overlay('');else showKeys();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('keysX'))overlay('')});
+
 /* ---------- boot: messages and host hand-over after a reload ---------- */
 const flash=sess.get('cc-flash');
 if(flash){$('lobbyMsg').textContent=flash.msg;if(flash.code)$('joinCode').value=flash.code;if(flash.pw)$('joinPw').focus()}

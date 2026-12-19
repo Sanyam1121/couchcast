@@ -26,7 +26,7 @@
 window.COUCHCAST_TURN_API = "";
 window.COUCHCAST_TURN = { urls: "", username: "", credential: "" };
 </script>
-<link rel="stylesheet" href="style.css?v=20261216a">
+<link rel="stylesheet" href="style.css?v=20261219a">
 </head>
 <body>
 <header>
@@ -279,6 +279,24 @@ window.COUCHCAST_TURN = { urls: "", username: "", credential: "" };
         <h3>Alerts</h3>
         <label class="check"><input type="checkbox" id="notifyOn"> Tell me when friends join or send a message while I'm in another tab</label>
       </div>
+      <div class="box" id="sleepBox">
+        <h3>Sleep timer</h3>
+        <p class="hint">Pauses the movie after a while, for everyone. Works when you can control playback.</p>
+        <div class="row" id="sleepBtns" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+          <button class="ghost small" data-sleep="15">15 min</button>
+          <button class="ghost small" data-sleep="30">30 min</button>
+          <button class="ghost small" data-sleep="45">45 min</button>
+          <button class="ghost small" data-sleep="60">1 hour</button>
+          <button class="ghost small" data-sleep="90">1.5 hours</button>
+          <button class="ghost small" data-sleep="0">Off</button>
+        </div>
+        <p class="hint" id="sleepLine">Off</p>
+      </div>
+      <div class="box" id="keysBox">
+        <h3>Keyboard shortcuts</h3>
+        <p class="hint">Press <kbd>?</kbd> in the room to see these any time.</p>
+        <div class="row" style="margin-top:8px"><button class="ghost small" id="keysBtn">Show shortcuts</button></div>
+      </div>
       <div class="box" id="roomBox" style="display:none">
         <h3>Room</h3>
         <label for="roomPw">Password for new people (optional)</label>
@@ -301,6 +319,6 @@ window.COUCHCAST_TURN = { urls: "", username: "", credential: "" };
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet"><div id="modalBody"></div><button class="ghost" id="modalClose" style="margin-top:8px">Close</button></div></div>
 <div id="toast" role="alert"></div>
 
-<script src="app.js?v=20261128c"></script>
+<script src="app.js?v=20261219a"></script>
 </body>
 </html>
